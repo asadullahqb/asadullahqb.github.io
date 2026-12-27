@@ -74,24 +74,24 @@
       demoUrl: "https://asadullahqb.github.io/loan-repayment-challenge/"
     },
     {
-      id: "vqa-quant-audit",
-      title: "vqa-quant-audit",
+      id: "vlm-quant-lab",
+      title: "vlm-quant-lab",
       category: "vision",
       categoryLabel: "Research & Vision",
       badgeType: "repo",
-      badgeText: "EDGE AUDIT",
+      badgeText: "VLM QUANTIZATION",
       summary:
-        "Multimodal VQA edge quantization audit exposing how naive INT8 post-training quantization hides catastrophic tail-slice failure under aggregate accuracy.",
-      metric: "5.339 MB → 1.509 MB · Multi-seed release gates",
+        "Post-training quantization (FP16/INT8/INT4), activation-kurtosis sensitivity profiling, and slice-aware release gates for multimodal VQA models.",
+      metric: "448.6 MB → 128.1 MB (3.50×) · +52.22 pp INT4 recovery",
       highlights: [
-        "Evaluates `FusionVQANet` across 4 slices: `color` (42%), `shape` (28%), `spatial` (18%), and low-contrast `ocr_digit` (12%).",
-        "Injects rare linear-light specular glare pixels (15% of frames at intensity 60.0) that wreck naive calibration ranges.",
-        "Exports PyTorch 2 `.pt2` graph artifacts for inspection and enforces multi-seed (`42`, `101`, `202`) YAML deployment limits."
+        "Benchmarks 7 precision regimes (FP32, FP16, INT8 per-tensor/per-channel, INT4 naive, and mixed-precision sensitivity) on ViLT-B32 (`merve/vqav2-small`).",
+        "Profiles per-layer activation excess kurtosis, uncovering heavy-tailed outliers (kurtosis ≥ 500) concentrated in `vilt.encoder.layer.{6,7,8,9}.output.dense`.",
+        "Recovers INT4 accuracy from 12.22% → 64.44% (+52.22 pp at 3.50× compression) by keeping top-sensitivity layers in FP16, while INT8 per-channel holds 69.44% (3.27×)."
       ],
       guardrails:
-        "Blocks releases that pass `overall_acc = 0.8727` while collapsing on the `ocr_digit` tail slice or violating KL-divergence / latency gates.",
-      stack: ["PyTorch 2", "INT8 PTQ", "qnnpack", "Multimodal VQA", "YAML Gates"],
-      repoUrl: "https://github.com/asadullahqb/vqa-quant-audit",
+        "Enforces slice-aware release gates across `yes/no`, `counting`, and `other` question slices so aggregate accuracy cannot mask `counting` tail-slice degradation (46.55% on INT4 mixed).",
+      stack: ["PyTorch 2", "ViLT-B32", "INT8/INT4 PTQ", "Mixed Precision", "VQAv2"],
+      repoUrl: "https://github.com/asadullahqb/vlm-quant-lab",
       demoUrl: null
     },
     {
@@ -326,42 +326,42 @@
       ]
     },
     edge: {
-      title: "Edge VLM Quantization Audit",
-      badge: "Multi-seed release gates",
-      repoUrl: "https://github.com/asadullahqb/vqa-quant-audit",
+      title: "Edge VLM Quantization Lab",
+      badge: "Slice-aware release gates",
+      repoUrl: "https://github.com/asadullahqb/vlm-quant-lab",
       demoUrl: null,
       nodes: [
         {
           stage: "STAGE 01",
-          title: "Multimodal Scene & Glare Stress",
-          sub: "4 question slices + rare glare outliers",
-          role: "Constructs deterministic 64×64 RGB scenes covering color (42%), shape (28%), spatial (18%), and low-contrast `ocr_digit` (12%) badges.",
-          guardrail: "15% of frames include linear-light specular glare pixels at intensity 60.0 to expose dynamic-range clipping under quantization.",
-          stack: ["PyTorch 2", "Synthetic VQA", "HDR Glare", "Seeds 42/101/202"]
+          title: "Multimodal VQA Evaluation Suite",
+          sub: "VQAv2-small slices (yes/no, counting, other)",
+          role: "Evaluates `dandelin/vilt-b32-finetuned-vqa` across 180 eval and 32 calibration samples with slice-level accuracy and ECE tracking.",
+          guardrail: "Stratifies evaluation across `yes/no`, `counting`, and `other` slices so majority slices cannot mask minority-slice collapse.",
+          stack: ["PyTorch 2", "ViLT-B32", "VQAv2-small", "Slice ECE"]
         },
         {
           stage: "STAGE 02",
-          title: "FP32 Baseline & Graph Export",
-          sub: "FusionVQANet + .pt2 artifact",
-          role: "Trains the FP32 reference checkpoint (5.339 MB) and exports a PyTorch 2 `.pt2` graph artifact for structural inspection.",
-          guardrail: "Establishes locked FP32 logits as the reference distribution for downstream KL-divergence auditing.",
-          stack: ["FusionVQANet", "torch.export", ".pt2 Graph", "FP32"]
+          title: "Activation Kurtosis Profiler",
+          sub: "Per-layer outlier sensitivity",
+          role: "Registers forward hooks to measure excess kurtosis across transformer linear projections during calibration.",
+          guardrail: "Flags heavy-tailed activation layers (excess kurtosis ≥ 500 in `vilt.encoder.layer.{6,7,8,9}.output.dense`) for precision protection.",
+          stack: ["Forward Hooks", "Excess Kurtosis", "Sensitivity Ranking", "FP32"]
         },
         {
           stage: "STAGE 03",
-          title: "Static INT8 PTQ Audit",
-          sub: "Size compression vs tail-slice collapse",
-          role: "Quantizes checkpoints down to 1.509 MB via qnnpack static INT8 PTQ and audits slice-by-slice accuracy alongside aggregate `overall_acc = 0.8727`.",
-          guardrail: "Exposes hidden `ocr_digit` failure that high-share slices (`color`, `shape`) dangerously mask in headline metrics.",
-          stack: ["INT8 PTQ", "qnnpack", "KL Divergence", "Latency Audit"]
+          title: "Mixed-Precision PTQ Engine",
+          sub: "FP16, INT8 & sensitivity-guided INT4",
+          role: "Compares naive INT4 (`12.22%`, `4.80×`) against mixed INT4/FP16 (`64.44%`, `+52.22 pp`, `3.50×`) and per-channel INT8 (`69.44%`, `3.27×`).",
+          guardrail: "Retains the top sensitivity-ranked layers in FP16 to eliminate dynamic-range clipping without sacrificing edge compression.",
+          stack: ["FP16", "INT8 Per-Channel", "INT4 Mixed", "PyTorch 2"]
         },
         {
           stage: "STAGE 04",
-          title: "YAML Multi-Seed Release Gates",
-          sub: "Automated ship/no-ship decision",
-          role: "Evaluates 1,500 samples per seed across every held-out seed (`42`, `101`, `202`) against `configs/deployment_limits.yaml`.",
-          guardrail: "Blocks promotion whenever any single seed or minority slice violates accuracy, KL shift, size, or latency budgets.",
-          stack: ["YAML Gates", "Multi-Seed CI", "Edge Readiness"]
+          title: "Slice-Aware Release Gates",
+          sub: "Automated ship/no-ship CI verdict",
+          role: "Checks overall accuracy, worst question-slice accuracy, calibration ECE, and compression ratios against automated thresholds.",
+          guardrail: "Blocks promotion whenever any question slice (such as `counting` at 46.55% on INT4 mixed), ECE, or compression target fails release limits.",
+          stack: ["Release Gates", "pytest", "GitHub Actions CI", "Edge Readiness"]
         }
       ]
     }
