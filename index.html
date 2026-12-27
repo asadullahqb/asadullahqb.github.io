@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Asadullah Qamar Bhatti — Staff MLOps &amp; Agentic AI Architect</title>
+    <meta
+      name="description"
+      content="Interactive systems portfolio of Asadullah Qamar Bhatti — Staff MLOps & Agentic AI Architect. RM 40M+ ML value delivered across PETRONAS, ROCKWOOL, EY, and Cognizant (J&J)."
+    />
+    <meta property="og:title" content="Asadullah Qamar Bhatti — Staff MLOps & Agentic AI Architect" />
+    <meta
+      property="og:description"
+      content="Production ML platforms, regulated LangGraph agentic AI workflows, credit-risk profitability engines, and edge VLM quantization audits."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://asadullahqb.github.io/" />
+    <link rel="canonical" href="https://asadullahqb.github.io/" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("aqb-theme");
+          var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var theme = saved || (prefersDark ? "dark" : "dark");
+          if (saved === "light" || saved === "dark") theme = saved;
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Sticky Glass Navigation -->
+    <header class="site-header" id="top">
+      <nav class="nav-shell" aria-label="Primary navigation">
+        <a class="brand" href="#top" aria-label="Asadullah Qamar Bhatti home">
+          <span class="brand-mark" aria-hidden="true">AQB</span>
+          <span class="brand-sep" aria-hidden="true">//</span>
+          <span class="brand-sub">SYSTEMS</span>
+        </a>
+
+        <div class="nav-links" id="nav-links">
+          <a href="#impact">Impact</a>
+          <a href="#architecture">Architecture Lab</a>
+          <a href="#systems">Systems</a>
+          <a href="#experience">Track Record</a>
+          <a href="#stack">Stack</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <div class="nav-controls">
+          <button
+            type="button"
+            class="icon-btn cmd-trigger"
+            id="open-cmd-btn"
+            aria-label="Open command palette (Command+K)"
+            title="Command Palette (⌘K)"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <span class="cmd-label">Search</span>
+            <kbd aria-hidden="true">⌘K</kbd>
+          </button>
+
+          <button
+            type="button"
+            class="icon-btn motion-btn"
+            id="motion-toggle"
+            aria-label="Pause background animation"
+          >
+            <svg class="motion-icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <rect x="6" y="4" width="4" height="16" rx="1" />
+              <rect x="14" y="4" width="4" height="16" rx="1" />
+            </svg>
+            <svg class="motion-icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            <span id="motion-toggle-text">Pause motion</span>
+          </button>
+
+          <button
+            type="button"
+            class="icon-btn theme-btn"
+            id="theme-toggle"
+            aria-label="Switch color theme"
+            title="Toggle light/dark theme"
+          >
+            <svg class="theme-icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <svg class="theme-icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <!-- Hero Section -->
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero-canvas-wrap" id="hero-canvas-wrap">
+          <canvas id="neural-canvas" aria-hidden="true"></canvas>
+          <div class="hero-vignette" aria-hidden="true"></div>
+        </div>
+
+        <div class="container hero-inner">
+          <div class="availability-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Available for Staff / Principal MLOps &amp; Agentic AI Roles &middot; Malaysia / Remote</span>
+          </div>
+
+          <h1 id="hero-heading" class="hero-title">
+            Shipping ML &amp; Agentic AI Systems
+            <span class="gradient-text">Built to Survive Production</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            I’m <strong>Asadullah Qamar Bhatti</strong> — a Staff MLOps &amp; Agentic AI Architect delivering closed-loop ML platforms, regulated LangGraph workflows, and edge-ready multimodal models that tie directly to enterprise P&amp;L.
+          </p>
+
+          <p class="hero-mantra" aria-label="Delivery philosophy">
+            <span>User</span> &rarr; <span>Decision</span> &rarr; <span>Controls</span> &rarr; <span>Transparency</span> &rarr; <span>Artifact</span>
+          </p>
+
+          <div class="hero-actions">
+            <a href="#systems" class="btn btn-primary">
+              Explore Flagship Systems
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a href="#architecture" class="btn btn-secondary">Launch Architecture Lab</a>
+            <button type="button" class="btn btn-ghost" id="hero-cmd-btn">
+              Command Palette <kbd>⌘K</kbd>
+            </button>
+          </div>
+
+          <div class="hero-quick-bar" aria-label="Direct links">
+            <a href="https://github.com/asadullahqb" target="_blank" rel="noopener noreferrer" class="quick-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5A12 12 0 0 0 8.2 23.9c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z" />
+              </svg>
+              GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/aqb16" target="_blank" rel="noopener noreferrer" class="quick-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zm1.78 13.02H3.56V9h3.56v11.45z" />
+              </svg>
+              LinkedIn
+            </a>
+            <button type="button" class="quick-pill copy-email-btn" data-email="asadullah.q.bhatti@gmail.com">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span>asadullah.q.bhatti@gmail.com</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Impact Telemetry Strip -->
+      <section class="impact-section" id="impact" aria-label="Verified career impact metrics">
+        <div class="container">
+          <div class="impact-grid">
+            <article class="metric-card spotlight reveal-card" style="--accent: var(--amber)">
+              <div class="metric-value" data-count-prefix="RM " data-count-target="40" data-count-suffix="M+">RM 40M+</div>
+              <div class="metric-label">Enterprise ML Value Delivered</div>
+              <div class="metric-meta">PETRONAS Digital &middot; 2022–2024</div>
+            </article>
+            <article class="metric-card spotlight reveal-card" style="--accent: var(--cyan)">
+              <div class="metric-value" data-count-target="10000" data-count-suffix="+" data-count-format="comma">10,000+</div>
+              <div class="metric-label">Global Enterprise Users</div>
+              <div class="metric-meta">ROCKGPT &amp; Factory IoT &middot; ROCKWOOL</div>
+            </article>
+            <article class="metric-card spotlight reveal-card" style="--accent: var(--emerald)">
+              <div class="metric-value" data-count-target="13" data-count-suffix=" Products">13 Products</div>
+              <div class="metric-label">Industrial Analytics Shipped</div>
+              <div class="metric-meta">Monte Carlo, Forecasting &amp; IoT</div>
+            </article>
+            <article class="metric-card spotlight reveal-card" style="--accent: var(--violet)">
+              <div class="metric-value" data-count-target="28" data-count-suffix=" Studies">28 Studies</div>
+              <div class="metric-label">Edge-Cloud VLM Review</div>
+              <div class="metric-meta">CMPB (Elsevier, 2026) &middot; PRISMA 2020</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive System Architecture Lab -->
+      <section class="section" id="architecture" aria-labelledby="arch-heading">
+        <div class="container">
+          <div class="section-head reveal-card">
+            <span class="eyebrow">Interactive Blueprint Inspector</span>
+            <h2 id="arch-heading">System Architecture Lab</h2>
+            <p class="section-lead">
+              Select a production blueprint and click any stage to inspect its role, failure-mode guardrails, and implementation stack.
+            </p>
+          </div>
+
+          <div class="arch-lab spotlight reveal-card">
+            <div class="arch-tabs" role="tablist" aria-label="Architecture blueprints">
+              <button type="button" class="arch-tab" role="tab" id="tab-mlops" aria-selected="true" aria-controls="arch-stage-panel" data-arch="mlops">
+                Closed-Loop MLOps
+              </button>
+              <button type="button" class="arch-tab" role="tab" id="tab-agentic" aria-selected="false" aria-controls="arch-stage-panel" data-arch="agentic">
+                Regulated Agentic AI
+              </button>
+              <button type="button" class="arch-tab" role="tab" id="tab-credit" aria-selected="false" aria-controls="arch-stage-panel" data-arch="credit">
+                Credit Risk &amp; Profit
+              </button>
+              <button type="button" class="arch-tab" role="tab" id="tab-edge" aria-selected="false" aria-controls="arch-stage-panel" data-arch="edge">
+                Edge VLM Quantization
+              </button>
+            </div>
+
+            <div class="arch-workspace" id="arch-stage-panel" role="tabpanel" aria-labelledby="tab-mlops">
+              <div class="arch-canvas-col">
+                <div class="arch-diagram-header">
+                  <span class="arch-diagram-title" id="arch-title">Closed-Loop MLOps Lifecycle</span>
+                  <span class="arch-badge" id="arch-badge">Zero-downtime promotion</span>
+                </div>
+                <div class="arch-nodes" id="arch-nodes" aria-label="Architecture stages"></div>
+                <p class="arch-hint">Click any stage node above to inspect production guardrails and source mapping.</p>
+              </div>
+
+              <aside class="arch-inspector" aria-live="polite">
+                <div class="inspector-stage" id="inspector-stage">STAGE 01</div>
+                <h3 id="inspector-title">Loading stage…</h3>
+                <p id="inspector-role"></p>
+                <div class="inspector-block">
+                  <h4>Production Guardrails &amp; Failure Modes</h4>
+                  <p id="inspector-guardrail"></p>
+                </div>
+                <div class="inspector-block">
+                  <h4>Core Stack</h4>
+                  <div class="pill-row" id="inspector-stack"></div>
+                </div>
+                <div class="inspector-actions" id="inspector-actions"></div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Flagship Systems & Live Demos -->
+      <section class="section" id="systems" aria-labelledby="systems-heading">
+        <div class="container">
+          <div class="section-head reveal-card">
+            <span class="eyebrow">Public Engineering Proof</span>
+            <h2 id="systems-heading">Flagship Systems &amp; Live Demos</h2>
+            <p class="section-lead">
+              Every project below is public, inspectable, and verified. Filter by domain or open a deep-dive brief.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter flagship systems by domain">
+            <button type="button" class="filter-btn active" data-filter="all">All (9)</button>
+            <button type="button" class="filter-btn" data-filter="mlops">MLOps &amp; Cloud</button>
+            <button type="button" class="filter-btn" data-filter="agentic">Agentic AI &amp; RAG</button>
+            <button type="button" class="filter-btn" data-filter="risk">Credit &amp; Risk</button>
+            <button type="button" class="filter-btn" data-filter="vision">Research &amp; Vision</button>
+          </div>
+
+          <div class="projects-grid" id="projects-grid"></div>
+        </div>
+      </section>
+
+      <!-- Enterprise Track Record -->
+      <section class="section" id="experience" aria-labelledby="exp-heading">
+        <div class="container">
+          <div class="section-head reveal-card">
+            <span class="eyebrow">Production Pedigree</span>
+            <h2 id="exp-heading">Enterprise Track Record</h2>
+            <p class="section-lead">
+              Measurable delivery across regulated pharma, global manufacturing, consulting, and energy.
+            </p>
+          </div>
+
+          <div class="timeline-grid">
+            <article class="exp-card spotlight reveal-card">
+              <div class="exp-top">
+                <div>
+                  <h3>Cognizant <span class="exp-client">&middot; Johnson &amp; Johnson</span></h3>
+                  <p class="exp-role">Senior Applied Data Scientist / Agentic AI</p>
+                </div>
+                <span class="exp-period">2026 &ndash; Present</span>
+              </div>
+              <ul class="exp-bullets">
+                <li>Contributed to a <strong>regulated GxP agentic AI platform</strong> orchestrated with LangGraph and LLMs.</li>
+                <li>Executed structured knowledge transfer from the incumbent team to ensure sustainable run and extend ownership.</li>
+              </ul>
+              <div class="pill-row">
+                <span class="tag">LangGraph</span>
+                <span class="tag">GxP Governance</span>
+                <span class="tag">HITL Workflows</span>
+              </div>
+            </article>
+
+            <article class="exp-card spotlight reveal-card">
+              <div class="exp-top">
+                <div>
+                  <h3>ROCKWOOL</h3>
+                  <p class="exp-role">Data Science &amp; Engineering Team Lead</p>
+                </div>
+                <span class="exp-period">2025</span>
+              </div>
+              <ul class="exp-bullets">
+                <li>Led a lean DS &amp; engineering team supporting solutions used by <strong>~10,000 staff globally</strong>.</li>
+                <li>Delivered enterprise GenAI platform (<strong>ROCKGPT</strong>), factory IoT data platform, sales forecasting, and optimization products.</li>
+              </ul>
+              <div class="pill-row">
+                <span class="tag">ROCKGPT</span>
+                <span class="tag">Factory IoT</span>
+                <span class="tag">Forecasting</span>
+              </div>
+            </article>
+
+            <article class="exp-card spotlight reveal-card">
+              <div class="exp-top">
+                <div>
+                  <h3>EY</h3>
+                  <p class="exp-role">Applied AI / RAG Engineer</p>
+                </div>
+                <span class="exp-period">2024 &ndash; 2025</span>
+              </div>
+              <ul class="exp-bullets">
+                <li>Built production <strong>RAG document-processing pipelines</strong> using Databricks workflows, document intelligence, and vector retrieval.</li>
+                <li>Shaped rapid GenAI and forecasting prototypes for enterprise client engagements.</li>
+              </ul>
+              <div class="pill-row">
+                <span class="tag">Databricks</span>
+                <span class="tag">Document Intelligence</span>
+                <span class="tag">Vector RAG</span>
+              </div>
+            </article>
+
+            <article class="exp-card spotlight reveal-card">
+              <div class="exp-top">
+                <div>
+                  <h3>PETRONAS Digital</h3>
+                  <p class="exp-role">Data Scientist &mdash; Optimization &amp; Industrial ML</p>
+                </div>
+                <span class="exp-period">2022 &ndash; 2024</span>
+              </div>
+              <ul class="exp-bullets">
+                <li>Created <strong>RM 40M+ business value</strong> across <strong>13 analytics products</strong>.</li>
+                <li><strong>Sales Gas Optimization:</strong> Monte Carlo optimization minimizing utilities cost (<strong>RM 2M/yr savings</strong>).</li>
+                <li><strong>Ship Fuel Consumption:</strong> ML replacement of formula-based estimation (<strong>RM 5M/yr value</strong>), plus IoT + weather odor early-warning models.</li>
+              </ul>
+              <div class="pill-row">
+                <span class="tag">Monte Carlo</span>
+                <span class="tag">Industrial IoT</span>
+                <span class="tag">RM 40M+ Value</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="shipped-mobile reveal-card">
+            <span class="shipped-label">Shipped Consumer Mobile Contributions:</span>
+            <a href="https://apps.apple.com/my/app/pos-malaysia/id1325952009" target="_blank" rel="noopener noreferrer">Pos Malaysia (App Store)</a>
+            <span aria-hidden="true">&middot;</span>
+            <a href="https://apps.apple.com/au/app/senzo-pro/id983961137" target="_blank" rel="noopener noreferrer">Senzo Pro (iOS)</a>
+            <span aria-hidden="true">&middot;</span>
+            <a href="https://play.google.com/store/apps/details?id=my.com.senzo.senzopro2&hl=en-US&pli=1" target="_blank" rel="noopener noreferrer">Senzo Pro (Android)</a>
+            <span class="shipped-note">&mdash; Flutter &amp; Xamarin.Forms delivery experience</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Technical Command Matrix -->
+      <section class="section" id="stack" aria-labelledby="stack-heading">
+        <div class="container">
+          <div class="section-head reveal-card">
+            <span class="eyebrow">Capabilities</span>
+            <h2 id="stack-heading">Technical Command Matrix</h2>
+          </div>
+
+          <div class="stack-grid">
+            <div class="stack-card spotlight reveal-card">
+              <div class="stack-dot" style="background: var(--amber)"></div>
+              <h3>Cloud &amp; MLOps</h3>
+              <p class="stack-sub">Lifecycle, Serving &amp; CI/CD</p>
+              <div class="pill-row">
+                <span class="tag">AWS</span><span class="tag">Azure ML</span><span class="tag">GCP</span>
+                <span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">MLflow</span>
+                <span class="tag">GitHub Actions</span><span class="tag">Databricks</span><span class="tag">Microsoft Fabric</span>
+              </div>
+            </div>
+
+            <div class="stack-card spotlight reveal-card">
+              <div class="stack-dot" style="background: var(--cyan)"></div>
+              <h3>Agentic AI &amp; RAG</h3>
+              <p class="stack-sub">Orchestration &amp; Guardrails</p>
+              <div class="pill-row">
+                <span class="tag">LangGraph</span><span class="tag">LangChain</span><span class="tag">ChromaDB</span>
+                <span class="tag">OpenAI</span><span class="tag">Azure OpenAI</span><span class="tag">Pydantic</span>
+                <span class="tag">HITL Gates</span><span class="tag">GxP Governance</span><span class="tag">Vector Retrieval</span>
+              </div>
+            </div>
+
+            <div class="stack-card spotlight reveal-card">
+              <div class="stack-dot" style="background: var(--emerald)"></div>
+              <h3>Core ML &amp; Edge Vision</h3>
+              <p class="stack-sub">Modeling, Optimization &amp; PTQ</p>
+              <div class="pill-row">
+                <span class="tag">PyTorch 2</span><span class="tag">HuggingFace</span><span class="tag">LightGBM</span>
+                <span class="tag">XGBoost</span><span class="tag">scikit-learn</span><span class="tag">INT8 PTQ</span>
+                <span class="tag">Monte Carlo</span><span class="tag">PSI / Drift</span><span class="tag">Backtesting</span>
+              </div>
+            </div>
+
+            <div class="stack-card spotlight reveal-card">
+              <div class="stack-dot" style="background: var(--violet)"></div>
+              <h3>Engineering &amp; Delivery</h3>
+              <p class="stack-sub">APIs, Full-Stack &amp; Mobile</p>
+              <div class="pill-row">
+                <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">FastAPI</span>
+                <span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Prefect</span>
+                <span class="tag">Supabase</span><span class="tag">Vercel</span><span class="tag">Flutter</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Executive Contact CTA -->
+      <section class="section contact-section" id="contact" aria-labelledby="contact-heading">
+        <div class="container">
+          <div class="contact-card spotlight reveal-card">
+            <span class="eyebrow">Let’s Build Something That Ships</span>
+            <h2 id="contact-heading">Ready to ship ML systems that survive production and move the P&amp;L?</h2>
+            <p class="contact-lead">
+              Available for <strong>Staff / Principal MLOps Engineer</strong>, <strong>Agentic AI Architect</strong>, and high-impact Applied AI leadership roles (Malaysia or remote globally).
+            </p>
+            <div class="contact-actions">
+              <button type="button" class="btn btn-primary copy-email-btn" data-email="asadullah.q.bhatti@gmail.com">
+                Copy Email Address
+              </button>
+              <a href="mailto:asadullah.q.bhatti@gmail.com" class="btn btn-secondary">
+                Send Email
+              </a>
+              <a href="https://www.linkedin.com/in/aqb16" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+                LinkedIn Profile &nearr;
+              </a>
+              <a href="https://github.com/asadullahqb" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+                GitHub Profile &nearr;
+              </a>
+            </div>
+            <p class="contact-email-line"><code>asadullah.q.bhatti@gmail.com</code></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>&copy; 2026 Asadullah Qamar Bhatti &middot; Built for speed, accessibility &amp; zero bloat.</p>
+        <div class="footer-links">
+          <a href="https://github.com/asadullahqb" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/aqb16" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://retail-agentic-demo-hub.vercel.app" target="_blank" rel="noopener noreferrer">Agentic Demo</a>
+          <a href="https://asadullahqb.github.io/loan-repayment-challenge/" target="_blank" rel="noopener noreferrer">Credit Simulator</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Native Modal Dialog: Project Deep Dive (no role="dialog" or aria-modal needed) -->
+    <dialog id="project-modal" class="modal-dialog" closedby="any" aria-labelledby="modal-title">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <span class="eyebrow" id="modal-category">SYSTEM BRIEF</span>
+            <h1 id="modal-title" class="modal-title">Project Title</h1>
+          </div>
+          <form method="dialog">
+            <button type="submit" class="modal-close" aria-label="Close project details" autofocus>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M18 6 6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </form>
+        </div>
+
+        <p class="modal-summary" id="modal-summary"></p>
+
+        <div class="modal-metrics" id="modal-metrics"></div>
+
+        <div class="modal-section">
+          <h2>Architecture &amp; Engineering Highlights</h2>
+          <ul id="modal-highlights"></ul>
+        </div>
+
+        <div class="modal-section">
+          <h2>Production Guardrails</h2>
+          <p id="modal-guardrails"></p>
+        </div>
+
+        <div class="modal-section">
+          <h2>Stack</h2>
+          <div class="pill-row" id="modal-stack"></div>
+        </div>
+
+        <div class="modal-footer" id="modal-actions"></div>
+      </div>
+    </dialog>
+
+    <!-- Native Modal Dialog: Command Palette (⌘K) -->
+    <dialog id="cmd-palette" class="cmd-dialog" closedby="any" aria-labelledby="cmd-title">
+      <div class="cmd-shell">
+        <div class="cmd-header">
+          <h1 id="cmd-title" class="sr-only">Command palette</h1>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <input
+            type="search"
+            id="cmd-input"
+            placeholder="Jump to a system, live demo, section, or action…"
+            autocomplete="off"
+            aria-label="Filter commands"
+            autofocus
+          />
+          <form method="dialog">
+            <button type="submit" class="cmd-esc-btn" aria-label="Close command palette">ESC</button>
+          </form>
+        </div>
+        <ul class="cmd-list" id="cmd-list" role="listbox" aria-label="Commands"></ul>
+      </div>
+    </dialog>
+
+    <!-- Toast / Live Region -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
