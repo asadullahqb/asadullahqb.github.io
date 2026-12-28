@@ -2,400 +2,50 @@
   "use strict";
 
   const EMAIL = "asadullah.q.bhatti@gmail.com";
-  const GITHUB_URL = "https://github.com/asadullahqb";
-  const LINKEDIN_URL = "https://www.linkedin.com/in/aqb16";
 
   // ---------------------------------------------------------------------------
-  // Verified Data: Flagship Public Systems
+  // Theme Toggle (Light warm paper default, Matte charcoal dark mode)
   // ---------------------------------------------------------------------------
-  const PROJECTS = [
-    {
-      id: "mlops-model-lifecycle",
-      title: "mlops-model-lifecycle",
-      category: "mlops",
-      categoryLabel: "MLOps & Cloud",
-      badgeType: "repo",
-      badgeText: "REFERENCE SYSTEM",
-      summary:
-        "Self-contained closed-loop MLOps platform automating serving, scheduled data refresh, drift detection, retraining, and atomic model promotion.",
-      metric: "R² + PSI drift gates · Atomic versioned promotion",
-      highlights: [
-        "Runs end-to-end locally with zero external dependencies using a deterministic synthetic tabular regression dataset.",
-        "FastAPI serving layer (`GET /health`, `POST /predict`) paired with APScheduler closed-loop orchestration.",
-        "Tracks both model-quality drift (R² threshold) and data drift (PSI) before triggering retrain and conditional promotion.",
-        "Containerized with Docker + docker-compose, pytest unit/integration suite, and GitHub Actions CI."
-      ],
-      guardrails:
-        "Atomic registry promotion prevents partial/broken model swaps; candidate models are only promoted if evaluation beats the active baseline.",
-      stack: ["Python", "FastAPI", "Docker", "APScheduler", "scikit-learn", "GitHub Actions"],
-      repoUrl: "https://github.com/asadullahqb/mlops-model-lifecycle",
-      demoUrl: null
-    },
-    {
-      id: "retail-agentic-demo-hub",
-      title: "retail-agentic-demo-hub",
-      category: "agentic",
-      categoryLabel: "Agentic AI & RAG",
-      badgeType: "live",
-      badgeText: "LIVE DEMO",
-      summary:
-        "Browser-only retail agentic AI suite showcasing 3 interactive operational loops: Loyalty Offer Concierge, Store Ops Copilot, and Promo-Abuse Investigation Graph.",
-      metric: "3 live interactive agentic workflows · Zero-cost Vercel",
-      highlights: [
-        "Loyalty Offer Concierge (`/offers`): consent-aware offer recommendations with explicit A/B testing notes and guardrails.",
-        "Store Ops Tasking Copilot (`/store-ops`): scenario sliders (footfall, shelf gaps, delivery delay, staffing) outputting prioritized shift plans and handover notes.",
-        "Promotion Abuse Investigation Graph (`/promo-graph`): entity network visualization with evidence cards and structured escalation narratives."
-      ],
-      guardrails:
-        "Synthetic data only with explicit consent guardrails, audit-ready decision memos, and human-in-the-loop escalation artifacts.",
-      stack: ["React", "TypeScript", "Vercel", "Agentic AI", "Decision Intelligence"],
-      repoUrl: "https://github.com/asadullahqb/retail-agentic-demo-hub",
-      demoUrl: "https://retail-agentic-demo-hub.vercel.app"
-    },
-    {
-      id: "loan-repayment-challenge",
-      title: "loan-repayment-challenge",
-      category: "risk",
-      categoryLabel: "Credit & Risk",
-      badgeType: "live",
-      badgeText: "LIVE SIMULATOR",
-      summary:
-        "Credit-risk underwriting and profitability engine modeling probability of default (PD), expected profit curves, and an interactive scorecard simulator.",
-      metric: "Logistic Scorecard AUC 0.706 · Interactive GH Pages",
-      highlights: [
-        "Decomposes short-term consumer installment underwriting into eligibility rules, third-party fraud signals, PD modeling, and LGD/EAD framing.",
-        "Joins application, ACH repayment attempt, and Clarity underwriting tables cleanly inside a reusable `src/tht/` package.",
-        "Publishes live interactive GitHub Pages reports, backtest JSON outputs, and a real-time logistic PD scorecard simulator."
-      ],
-      guardrails:
-        "Raw datasets strictly gitignored; separates fraud vendor signals from core PD modeling and evaluates thresholds directly on expected profitability.",
-      stack: ["Python", "LightGBM", "XGBoost", "scikit-learn", "GitHub Pages"],
-      repoUrl: "https://github.com/asadullahqb/loan-repayment-challenge",
-      demoUrl: "https://asadullahqb.github.io/loan-repayment-challenge/"
-    },
-    {
-      id: "vlm-quant-lab",
-      title: "vlm-quant-lab",
-      category: "vision",
-      categoryLabel: "Research & Vision",
-      badgeType: "repo",
-      badgeText: "VLM QUANTIZATION",
-      summary:
-        "Post-training quantization (FP16/INT8/INT4), activation-kurtosis sensitivity profiling, and slice-aware release gates for multimodal VQA models.",
-      metric: "448.6 MB → 128.1 MB (3.50×) · +52.22 pp INT4 recovery",
-      highlights: [
-        "Benchmarks 7 precision regimes (FP32, FP16, INT8 per-tensor/per-channel, INT4 naive, and mixed-precision sensitivity) on ViLT-B32 (`merve/vqav2-small`).",
-        "Profiles per-layer activation excess kurtosis, uncovering heavy-tailed outliers (kurtosis ≥ 500) concentrated in `vilt.encoder.layer.{6,7,8,9}.output.dense`.",
-        "Recovers INT4 accuracy from 12.22% → 64.44% (+52.22 pp at 3.50× compression) by keeping top-sensitivity layers in FP16, while INT8 per-channel holds 69.44% (3.27×)."
-      ],
-      guardrails:
-        "Enforces slice-aware release gates across `yes/no`, `counting`, and `other` question slices so aggregate accuracy cannot mask `counting` tail-slice degradation (46.55% on INT4 mixed).",
-      stack: ["PyTorch 2", "ViLT-B32", "INT8/INT4 PTQ", "Mixed Precision", "VQAv2"],
-      repoUrl: "https://github.com/asadullahqb/vlm-quant-lab",
-      demoUrl: null
-    },
-    {
-      id: "Sovereign-AI-Proof-of-Concept",
-      title: "Sovereign-AI-Proof-of-Concept",
-      category: "agentic",
-      categoryLabel: "Agentic AI & RAG",
-      badgeType: "repo",
-      badgeText: "ENTERPRISE RAG",
-      summary:
-        "Enterprise RAG and document analytics platform supporting PDF ingestion, smart chunking, hybrid ChromaDB persistence, and dual OpenAI / Azure OpenAI routing.",
-      metric: "Dual OpenAI + Azure OpenAI · Local vector persistence",
-      highlights: [
-        "Automated extraction of executive summaries, sentiment, and key entities with Plotly analytics dashboards.",
-        "Persistent ChromaDB vector store with conversational memory and a consultant-style response persona.",
-        "Lazy loading keeps Streamlit startup fast, with Docker support for portable enterprise deployment."
-      ],
-      guardrails:
-        "Supports Azure OpenAI for enterprise data residency requirements and isolates secrets cleanly via `.env` templates.",
-      stack: ["LangChain", "ChromaDB", "Azure OpenAI", "OpenAI", "Streamlit", "Docker"],
-      repoUrl: "https://github.com/asadullahqb/Sovereign-AI-Proof-of-Concept",
-      demoUrl: null
-    },
-    {
-      id: "TelcoMLOpsPOC",
-      title: "TelcoMLOpsPOC",
-      category: "mlops",
-      categoryLabel: "MLOps & Cloud",
-      badgeType: "repo",
-      badgeText: "AZURE ML V2",
-      summary:
-        "End-to-end Azure MLOps POC for customer churn prediction using Azure ML SDK v2, LightGBM, MLflow tracking, Managed Online Endpoints, and GitHub Actions.",
-      metric: "Azure ML SDK v2 · Managed Online Endpoints",
-      highlights: [
-        "Modular training (`src/train.py`), scoring (`src/score.py`), and synthetic data generation pipelines.",
-        "Orchestrates compute-cluster jobs declaratively via `pipeline_job.py` and endpoint/deployment YAMLs.",
-        "Includes an interactive Streamlit dashboard supporting both local inference and live Azure endpoints."
-      ],
-      guardrails:
-        "Pinned Conda environment definitions and CI/CD workflows separate training reproducibility from serving deployments.",
-      stack: ["Azure ML v2", "LightGBM", "MLflow", "GitHub Actions", "Streamlit"],
-      repoUrl: "https://github.com/asadullahqb/TelcoMLOpsPOC",
-      demoUrl: null
-    },
-    {
-      id: "expense-categorizer-mlops",
-      title: "expense-categorizer-mlops",
-      category: "mlops",
-      categoryLabel: "MLOps & Cloud",
-      badgeType: "repo",
-      badgeText: "FULL PIPELINE",
-      summary:
-        "Production MLOps pipeline ingesting transactions from OneDrive via Microsoft Graph API, classifying with hybrid rule/ML/LLM routing, and serving via FastAPI.",
-      metric: "Prefect + MLflow + FastAPI + Azure CI/CD",
-      highlights: [
-        "Automated OneDrive ingestion pipeline orchestrated with Prefect and tracked in MLflow.",
-        "Multi-model categorization blending deterministic rules, supervised ML, and GPT fallback.",
-        "Containerized FastAPI inference service with monitoring, alerting logs, unit tests, and Azure App Service CI/CD."
-      ],
-      guardrails:
-        "Rule-based fast path reduces LLM calls while structured monitoring logs flag anomalies and runtime errors.",
-      stack: ["Python", "Prefect", "MLflow", "FastAPI", "Docker", "Azure"],
-      repoUrl: "https://github.com/asadullahqb/expense-categorizer-mlops",
-      demoUrl: null
-    },
-    {
-      id: "Lattice",
-      title: "Lattice",
-      category: "agentic",
-      categoryLabel: "Agentic AI & RAG",
-      badgeType: "live",
-      badgeText: "LIVE APP",
-      summary:
-        "AI-powered resume and job matcher featuring dynamic requirement generation, visual match scoring, gap analysis, and PDF/DOCX/TXT ingestion.",
-      metric: "React 18 + TS + OpenAI · Live on Vercel",
-      highlights: [
-        "Parses uploaded resumes and generates editable job requirements from a job title alone.",
-        "Color-coded visual match score paired with granular met vs. missing requirement breakdowns.",
-        "Optional Supabase PostgreSQL persistence and Vercel serverless scoring endpoint (`/api/calculate-match`)."
-      ],
-      guardrails:
-        "Privacy-focused design keeps uploads scoped to the analysis session with no resale or third-party ad sharing.",
-      stack: ["React 18", "TypeScript", "TailwindCSS", "OpenAI", "Supabase", "Vercel"],
-      repoUrl: "https://github.com/asadullahqb/Lattice",
-      demoUrl: "https://project-315nd.vercel.app"
-    },
-    {
-      id: "oral-vqa-slr",
-      title: "oral-vqa-slr",
-      category: "vision",
-      categoryLabel: "Research & Vision",
-      badgeType: "research",
-      badgeText: "ELSEVIER '26",
-      summary:
-        "Supplementary artifacts for a PRISMA 2020 systematic review submitted to Computer Methods and Programs in Biomedicine (Elsevier, 2026) on edge-cloud oral lesion VQA.",
-      metric: "451 screened → 28 studies · 0% faithfulness eval",
-      highlights: [
-        "Searched 4 databases (Scopus, PubMed, arXiv, Google Scholar) covering January 2021 – May 2026.",
-        "Quantified the Architecture-Deployment Paradox: 54% VLM/LLM (n=15) & 46% PEFT (n=13), yet only 29% edge hardware validation (n=8).",
-        "Quality assessment via QUADAS-2 found 39% low risk of bias in Patient Selection and 0% evaluating VLM explanation faithfulness."
-      ],
-      guardrails:
-        "Open-science reproducibility: full PRISMA 2020 checklist, scripts (MIT), and dataset documentation (CC BY 4.0).",
-      stack: ["PRISMA 2020", "QUADAS-2", "LaTeX", "VLMs", "Edge-Cloud"],
-      repoUrl: "https://github.com/asadullahqb/oral-vqa-slr",
-      demoUrl: null
-    }
-  ];
+  const themeBtn = document.getElementById("theme-toggle");
 
-  // ---------------------------------------------------------------------------
-  // Verified Data: Interactive Architecture Lab Blueprints
-  // ---------------------------------------------------------------------------
-  const ARCHITECTURES = {
-    mlops: {
-      title: "Closed-Loop MLOps Lifecycle",
-      badge: "Zero-downtime promotion",
-      repoUrl: "https://github.com/asadullahqb/mlops-model-lifecycle",
-      demoUrl: null,
-      nodes: [
-        {
-          stage: "STAGE 01",
-          title: "Scheduled Data Refresh",
-          sub: "Deterministic ingestion & schema validation",
-          role: "Periodically ingests new production batches via APScheduler (portable to S3/EventBridge or Azure pipelines) while maintaining baseline parity.",
-          guardrail: "Validates column schemas, missing values, and batch volume before allowing downstream evaluation to run.",
-          stack: ["APScheduler", "Python", "config.yaml", "CSV / S3"]
-        },
-        {
-          stage: "STAGE 02",
-          title: "Live Evaluation & Drift Monitor",
-          sub: "Model quality (R²) + data drift (PSI)",
-          role: "Computes both target performance metrics (R² & RMSE) and Population Stability Index (PSI) to detect silent covariate shift before users notice.",
-          guardrail: "Triggers retraining only when configurable quality or PSI thresholds breach — avoiding noisy thrashing.",
-          stack: ["R² / RMSE", "PSI", "pytest", "Telemetry"]
-        },
-        {
-          stage: "STAGE 03",
-          title: "Automated Retraining & Registry",
-          sub: "Versioned candidate artifacts",
-          role: "Trains a fresh GradientBoosting candidate on refreshed windows and logs parameters, metrics, and artifact versions into a local or MLflow-compatible registry.",
-          guardrail: "Never overwrites the active production artifact in place; immutable versions preserve instant rollback.",
-          stack: ["scikit-learn", "MLflow", "Versioned Registry", "Docker"]
-        },
-        {
-          stage: "STAGE 04",
-          title: "Atomic Promotion & FastAPI Serve",
-          sub: "Beat-baseline gate + live health checks",
-          role: "Atomically promotes the candidate only if it outperforms the incumbent model on held-out evaluation, exposing `GET /health` and `POST /predict`.",
-          guardrail: "GitHub Actions CI enforces unit and integration tests on every change prior to containerized deployment.",
-          stack: ["FastAPI", "Docker Compose", "GitHub Actions", "Atomic Swap"]
-        }
-      ]
-    },
-    agentic: {
-      title: "Regulated Agentic AI & RAG",
-      badge: "GxP / HITL ready",
-      repoUrl: "https://github.com/asadullahqb/retail-agentic-demo-hub",
-      demoUrl: "https://retail-agentic-demo-hub.vercel.app",
-      nodes: [
-        {
-          stage: "STAGE 01",
-          title: "Document & Context Ingestion",
-          sub: "PDF chunking + hybrid vector indexing",
-          role: "Ingests enterprise documents, policies, or operational telemetry into persistent vector stores (ChromaDB / Databricks) with smart context-preserving chunking.",
-          guardrail: "Metadata tagging enforces access boundaries, data residency (Azure OpenAI), and synthetic/non-PII isolation in demos.",
-          stack: ["Databricks", "ChromaDB", "LangChain", "Azure OpenAI"]
-        },
-        {
-          stage: "STAGE 02",
-          title: "Stateful Graph Orchestration",
-          sub: "LangGraph multi-step tool routing",
-          role: "Replaces brittle single-prompt chatbots with explicit state graphs controlling retrieval, tool execution, structured validation, and branching logic.",
-          guardrail: "Strict Pydantic schema checks block malformed LLM outputs before downstream systems consume them.",
-          stack: ["LangGraph", "Pydantic", "Tool Routing", "State Machine"]
-        },
-        {
-          stage: "STAGE 03",
-          title: "Human-in-the-Loop Governance",
-          sub: "Consent guardrails & approval gates",
-          role: "Pairs every agent recommendation with transparent evidence chains, controllable overrides, and explicit approval checkpoints required in GxP / retail ops.",
-          guardrail: "Produces auditable escalation narratives and A/B test guardrails rather than opaque autonomous side effects.",
-          stack: ["HITL Gates", "GxP Audit", "Consent Controls", "Overrides"]
-        },
-        {
-          stage: "STAGE 04",
-          title: "Decision Artifact Delivery",
-          sub: "Action memos, shift plans & triage graphs",
-          role: "Delivers structured artifacts directly inside operational UIs (offer concierge, store ops handover notes, promo-abuse entity network triage).",
-          guardrail: "Full run/extend documentation and knowledge transfer ensure client engineering teams own the platform sustainably.",
-          stack: ["React", "TypeScript", "FastAPI", "Vercel"]
-        }
-      ]
-    },
-    credit: {
-      title: "Credit Risk & Profit Engine",
-      badge: "AUC 0.706 · Live Sim",
-      repoUrl: "https://github.com/asadullahqb/loan-repayment-challenge",
-      demoUrl: "https://asadullahqb.github.io/loan-repayment-challenge/",
-      nodes: [
-        {
-          stage: "STAGE 01",
-          title: "Underwriting Data Joins",
-          sub: "Application + ACH + Clarity fraud",
-          role: "Joins `loan.parquet`, ACH repayment attempts (`payment.parquet`), and third-party underwriting reports (`clarity_underwriting_variables.parquet`) cleanly.",
-          guardrail: "Strict key validation and gitignored raw parquet files prevent leakage or accidental sensitive-data commits.",
-          stack: ["Python", "Parquet", "Pandas", "src/tht/"]
-        },
-        {
-          stage: "STAGE 02",
-          title: "Pipeline Decomposition",
-          sub: "Eligibility → Fraud → PD → LGD/EAD",
-          role: "Separates policy rules and vendor fraud checks from the core Probability of Default (PD) modeling task so credit risk stays interpretable.",
-          guardrail: "Prevents double-counting vendor signals and mirrors real-world consumer lending governance requirements.",
-          stack: ["Credit Policy", "Feature Engineering", "Clarity Score"]
-        },
-        {
-          stage: "STAGE 03",
-          title: "PD Model Benchmarking",
-          sub: "Logistic scorecard vs GBDTs",
-          role: "Benchmarks an interpretable standardized logistic scorecard (AUC 0.706) against LightGBM and XGBoost baselines across risk segments.",
-          guardrail: "Calibration and out-of-sample checks ensure scores remain rank-ordered and decision-ready across loan amounts and APRs.",
-          stack: ["scikit-learn", "LightGBM", "XGBoost", "AUC 0.706"]
-        },
-        {
-          stage: "STAGE 04",
-          title: "Profitability Simulator & Backtest",
-          sub: "Interactive GitHub Pages dashboard",
-          role: "Translates raw PD scores directly into expected profit cutoffs and publishes an interactive browser simulator for stakeholder sensitivity checks.",
-          guardrail: "Aligns model thresholds with unit economics rather than arbitrary accuracy metrics.",
-          stack: ["Backtesting", "JSON Scorecard", "GitHub Pages"]
-        }
-      ]
-    },
-    edge: {
-      title: "Edge VLM Quantization Lab",
-      badge: "Slice-aware release gates",
-      repoUrl: "https://github.com/asadullahqb/vlm-quant-lab",
-      demoUrl: null,
-      nodes: [
-        {
-          stage: "STAGE 01",
-          title: "Multimodal VQA Evaluation Suite",
-          sub: "VQAv2-small slices (yes/no, counting, other)",
-          role: "Evaluates `dandelin/vilt-b32-finetuned-vqa` across 180 eval and 32 calibration samples with slice-level accuracy and ECE tracking.",
-          guardrail: "Stratifies evaluation across `yes/no`, `counting`, and `other` slices so majority slices cannot mask minority-slice collapse.",
-          stack: ["PyTorch 2", "ViLT-B32", "VQAv2-small", "Slice ECE"]
-        },
-        {
-          stage: "STAGE 02",
-          title: "Activation Kurtosis Profiler",
-          sub: "Per-layer outlier sensitivity",
-          role: "Registers forward hooks to measure excess kurtosis across transformer linear projections during calibration.",
-          guardrail: "Flags heavy-tailed activation layers (excess kurtosis ≥ 500 in `vilt.encoder.layer.{6,7,8,9}.output.dense`) for precision protection.",
-          stack: ["Forward Hooks", "Excess Kurtosis", "Sensitivity Ranking", "FP32"]
-        },
-        {
-          stage: "STAGE 03",
-          title: "Mixed-Precision PTQ Engine",
-          sub: "FP16, INT8 & sensitivity-guided INT4",
-          role: "Compares naive INT4 (`12.22%`, `4.80×`) against mixed INT4/FP16 (`64.44%`, `+52.22 pp`, `3.50×`) and per-channel INT8 (`69.44%`, `3.27×`).",
-          guardrail: "Retains the top sensitivity-ranked layers in FP16 to eliminate dynamic-range clipping without sacrificing edge compression.",
-          stack: ["FP16", "INT8 Per-Channel", "INT4 Mixed", "PyTorch 2"]
-        },
-        {
-          stage: "STAGE 04",
-          title: "Slice-Aware Release Gates",
-          sub: "Automated ship/no-ship CI verdict",
-          role: "Checks overall accuracy, worst question-slice accuracy, calibration ECE, and compression ratios against automated thresholds.",
-          guardrail: "Blocks promotion whenever any question slice (such as `counting` at 46.55% on INT4 mixed), ECE, or compression target fails release limits.",
-          stack: ["Release Gates", "pytest", "GitHub Actions CI", "Edge Readiness"]
-        }
-      ]
-    }
-  };
-
-  // ---------------------------------------------------------------------------
-  // Toast Helper
-  // ---------------------------------------------------------------------------
-  const toastEl = document.getElementById("toast");
-  let toastTimer = null;
-
-  function showToast(msg) {
-    if (!toastEl) return;
-    toastEl.textContent = msg;
-    toastEl.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+  function syncThemeLabel() {
+    const theme = document.documentElement.getAttribute("data-theme") || "light";
+    if (themeBtn) themeBtn.textContent = theme === "light" ? "Dark" : "Light";
   }
 
-  // ---------------------------------------------------------------------------
-  // Copy Email Handlers
-  // ---------------------------------------------------------------------------
-  function copyEmail() {
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(EMAIL).then(
-        () => showToast(`Copied ${EMAIL}`),
-        () => fallbackCopy(EMAIL)
-      );
-    } else {
-      fallbackCopy(EMAIL);
-    }
-  }
+  themeBtn?.addEventListener("click", () => {
+    const current = document.documentElement.getAttribute("data-theme") || "light";
+    const next = current === "light" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", next);
+    try {
+      localStorage.setItem("aqb-editorial-theme", next);
+    } catch {}
+    syncThemeLabel();
+  });
+  syncThemeLabel();
 
-  function fallbackCopy(text) {
+  // ---------------------------------------------------------------------------
+  // Quiet Inline Copy Email (no floating toast)
+  // ---------------------------------------------------------------------------
+  document.querySelectorAll(".copy-email").forEach((btn) => {
+    const original = btn.textContent;
+    btn.addEventListener("click", () => {
+      const text = btn.dataset.email || EMAIL;
+      const done = () => {
+        btn.textContent = "Copied email";
+        setTimeout(() => {
+          btn.textContent = original;
+        }, 1800);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    });
+  });
+
+  function fallbackCopy(text, cb) {
     const ta = document.createElement("textarea");
     ta.value = text;
     ta.style.position = "fixed";
@@ -404,704 +54,460 @@
     ta.select();
     try {
       document.execCommand("copy");
-      showToast(`Copied ${text}`);
-    } catch {
-      showToast(text);
-    }
-    ta.remove();
-  }
-
-  document.querySelectorAll(".copy-email-btn").forEach((btn) => {
-    btn.addEventListener("click", copyEmail);
-  });
-
-  // ---------------------------------------------------------------------------
-  // Theme Toggle
-  // ---------------------------------------------------------------------------
-  const themeToggle = document.getElementById("theme-toggle");
-  function toggleTheme() {
-    const current = document.documentElement.getAttribute("data-theme") || "dark";
-    const next = current === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    try {
-      localStorage.setItem("aqb-theme", next);
     } catch {}
-    drawCanvasStaticOrResume();
-    showToast(`Switched to ${next} theme`);
+    ta.remove();
+    cb();
   }
-  themeToggle?.addEventListener("click", toggleTheme);
 
   // ---------------------------------------------------------------------------
-  // Modern Web Guidance: Top-Layer Exit Fallback + closedby Fallback
+  // Artifact 01: vlm-quant-lab 7-Regime Quantization Benchmark Explorer
+  // Exact measured results from asadullahqb/vlm-quant-lab/results/vilt_vqa_benchmark.json
   // ---------------------------------------------------------------------------
-  let supportsDisplayTransition;
-  function canTransitionDisplay() {
-    if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
-    if (!window.CSS?.supports?.("transition-behavior", "allow-discrete") || !document.body) {
-      return false;
+  const VLM_REF = { overall: 68.89, yesno: 92.86, counting: 62.07, other: 54.55 };
+
+  const VLM_REGIMES = [
+    {
+      id: "fp32",
+      label: "FP32",
+      overall: 68.89, yesno: 92.86, counting: 62.07, other: 54.55,
+      ece: "0.076", size: "448.56 MB", ratio: "1.00×",
+      gate: "REF", gateClass: "gate-ref",
+      noteTitle: "FP32 reference baseline",
+      noteBody: "Uncompressed dandelin/vilt-b32-finetuned-vqa baseline evaluated on 180 stratified merve/vqav2-small examples. Vertical ticks on each bar mark this reference.",
+      file: "results/vilt_vqa_benchmark.json"
+    },
+    {
+      id: "fp16",
+      label: "FP16",
+      overall: 68.89, yesno: 92.86, counting: 62.07, other: 54.55,
+      ece: "0.076", size: "224.28 MB", ratio: "2.00×",
+      gate: "FAIL (size)", gateClass: "gate-fail",
+      noteTitle: "Exact accuracy, misses compression gate",
+      noteBody: "Zero measurable drift across all slices, but 2.00× compression falls short of the ≥ 2.8× release target.",
+      file: "results/vilt_vqa_benchmark.json"
+    },
+    {
+      id: "int8_pertensor_naive",
+      label: "INT8 Naive",
+      overall: 69.44, yesno: 94.64, counting: 60.34, other: 56.06,
+      ece: "0.074", size: "137.01 MB", ratio: "3.27×",
+      gate: "PASS", gateClass: "gate-pass",
+      noteTitle: "Passes gate with slight Counting drift",
+      noteBody: "Compresses 3.27× with +0.55 pp overall accuracy, though naive per-tensor scaling dips Counting −1.73 pp vs. FP32.",
+      file: "results/vilt_vqa_benchmark.json"
+    },
+    {
+      id: "int8_perchannel_weight",
+      label: "INT8 Per-Ch",
+      overall: 69.44, yesno: 92.86, counting: 63.79, other: 54.55,
+      ece: "0.072", size: "137.18 MB", ratio: "3.27×",
+      gate: "PASS", gateClass: "gate-pass",
+      noteTitle: "Best passing configuration",
+      noteBody: "Per-channel scaling removes subtle Counting drift (+1.72 pp over FP32, best ECE at 0.072) while keeping 3.27× compression (137.18 MB).",
+      file: "results/vilt_vqa_benchmark.json"
+    },
+    {
+      id: "mixed_precision_sensitivity",
+      label: "INT8/FP16",
+      overall: 69.44, yesno: 92.86, counting: 63.79, other: 54.55,
+      ece: "0.078", size: "160.22 MB", ratio: "2.80×",
+      gate: "PASS", gateClass: "gate-pass",
+      noteTitle: "Passes right on compression boundary",
+      noteBody: "Matches INT8 Per-Channel slice accuracy while keeping sensitive layers in FP16 — trading 23 MB of footprint right at the 2.80× threshold.",
+      file: "results/vilt_vqa_benchmark.json"
+    },
+    {
+      id: "int4_pertensor_naive",
+      label: "INT4 Naive",
+      overall: 12.22, yesno: 32.14, counting: 6.90, other: 0.00,
+      ece: "0.045", size: "93.38 MB", ratio: "4.80×",
+      gate: "FAIL (acc)", gateClass: "gate-fail",
+      noteTitle: "Catastrophic 4-bit collapse",
+      noteBody: "Naive per-tensor INT4 drops overall accuracy −56.67 pp (68.89% → 12.22%) and collapses Other to 0.00%. Blocked immediately by accuracy gates.",
+      file: "docs/assets/pareto_frontier.png"
+    },
+    {
+      id: "int4_mixed_sensitivity",
+      label: "INT4/FP16",
+      overall: 64.44, yesno: 92.86, counting: 46.55, other: 56.06,
+      ece: "0.074", size: "128.11 MB", ratio: "3.50×",
+      gate: "FAIL (slice)", gateClass: "gate-fail",
+      noteTitle: "+52.22 pp recovery — caught by slice gate",
+      noteBody: "Protecting the top 15% (11 outlier-heavy layers, kurtosis ≥ 500 on encoder layers 6–9) restores Yes/No to exact FP32 (92.86%) and lifts Other to 56.06% at 3.50×. Counting still falls −15.52 pp, so the slice gate blocks release.",
+      file: "docs/assets/layer_sensitivity.png · docs/assets/slice_breakdown.png"
     }
-    const probe = document.createElement("div");
-    probe.style.cssText = "transition: display 1s allow-discrete !important; display: block;";
-    document.body.appendChild(probe);
-    getComputedStyle(probe).display;
-    probe.style.display = "none";
-    supportsDisplayTransition = getComputedStyle(probe).display === "block";
-    probe.remove();
-    return supportsDisplayTransition;
-  }
-
-  function supportsTopLayerExit() {
-    return window.CSS?.supports?.("overlay", "auto") && canTransitionDisplay();
-  }
-
-  async function closeTopLayer(dialog) {
-    if (!dialog?.open) return;
-    if (!supportsTopLayerExit()) {
-      dialog.setAttribute("data-closing", "");
-      const animations = dialog.getAnimations({ subtree: true });
-      if (animations.length > 0) {
-        await Promise.race([
-          Promise.allSettled(animations.map((a) => a.finished)),
-          new Promise((r) => setTimeout(r, 1200))
-        ]);
-      }
-      if (!dialog.hasAttribute("data-closing")) return;
-      dialog.removeAttribute("data-closing");
-    }
-    dialog.close();
-  }
-
-  function setupDialogFallbacks(dialog) {
-    if (!dialog) return;
-
-    // Reset returnValue on close so stale values never leak
-    dialog.addEventListener("close", () => {
-      dialog.returnValue = "";
-      dialog.removeAttribute("data-closing");
-    });
-
-    // Smooth exit on Esc / native cancel requests
-    dialog.addEventListener("cancel", (event) => {
-      if (!supportsTopLayerExit()) {
-        event.preventDefault();
-        closeTopLayer(dialog);
-      }
-    });
-
-    // Safari / missing closedBy light-dismiss fallback (pointerdown + pointerup outside check)
-    if (!("closedBy" in HTMLDialogElement.prototype)) {
-      const outside = (e) => {
-        const r = dialog.getBoundingClientRect();
-        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-      };
-      let pressedOutside = false;
-      dialog.addEventListener("pointerdown", (e) => {
-        pressedOutside = outside(e);
-      });
-      dialog.addEventListener("pointerup", (e) => {
-        if (pressedOutside && outside(e)) closeTopLayer(dialog);
-      });
-    }
-  }
-
-  const projectModal = document.getElementById("project-modal");
-  const cmdPalette = document.getElementById("cmd-palette");
-  setupDialogFallbacks(projectModal);
-  setupDialogFallbacks(cmdPalette);
-
-  // ---------------------------------------------------------------------------
-  // Render Flagship Projects + Filtering + Deep Dive Modal
-  // ---------------------------------------------------------------------------
-  const projectsGrid = document.getElementById("projects-grid");
-  let activeFilter = "all";
-
-  function renderProjects(filter = "all") {
-    if (!projectsGrid) return;
-    const filtered = filter === "all" ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
-    projectsGrid.innerHTML = "";
-
-    filtered.forEach((p) => {
-      const card = document.createElement("article");
-      card.className = "project-card spotlight reveal-card";
-
-      const badgeClass = p.badgeType === "live" ? "live-pill" : p.badgeType === "research" ? "research-pill" : "tag";
-
-      const top = document.createElement("div");
-      top.className = "project-card-top";
-      top.innerHTML = `<span class="project-domain">${escapeHtml(p.categoryLabel)}</span><span class="${badgeClass}">${escapeHtml(p.badgeText)}</span>`;
-
-      const title = document.createElement("h3");
-      title.textContent = p.title;
-
-      const desc = document.createElement("p");
-      desc.className = "project-desc";
-      desc.textContent = p.summary;
-
-      const metric = document.createElement("div");
-      metric.className = "project-metric";
-      metric.textContent = p.metric;
-
-      const stackRow = document.createElement("div");
-      stackRow.className = "pill-row";
-      p.stack.slice(0, 4).forEach((s) => {
-        const tag = document.createElement("span");
-        tag.className = "tag";
-        tag.textContent = s;
-        stackRow.appendChild(tag);
-      });
-
-      const actions = document.createElement("div");
-      actions.className = "project-actions";
-
-      if (p.demoUrl) {
-        const demo = document.createElement("a");
-        demo.className = "btn btn-primary btn-sm";
-        demo.href = p.demoUrl;
-        demo.target = "_blank";
-        demo.rel = "noopener noreferrer";
-        demo.textContent = "Live Demo ↗";
-        actions.appendChild(demo);
-      }
-
-      const repo = document.createElement("a");
-      repo.className = "btn btn-secondary btn-sm";
-      repo.href = p.repoUrl;
-      repo.target = "_blank";
-      repo.rel = "noopener noreferrer";
-      repo.textContent = "GitHub";
-      actions.appendChild(repo);
-
-      const deepBtn = document.createElement("button");
-      deepBtn.type = "button";
-      deepBtn.className = "btn btn-ghost btn-sm";
-      deepBtn.textContent = "Deep Dive";
-      deepBtn.addEventListener("click", () => openProjectModal(p));
-      actions.appendChild(deepBtn);
-
-      card.append(top, title, desc, metric, stackRow, actions);
-      projectsGrid.appendChild(card);
-    });
-
-    bindSpotlightCards();
-    observeRevealFallback();
-  }
-
-  function openProjectModal(p) {
-    if (!projectModal) return;
-    document.getElementById("modal-category").textContent = p.categoryLabel;
-    document.getElementById("modal-title").textContent = p.title;
-    document.getElementById("modal-summary").textContent = p.summary;
-    document.getElementById("modal-guardrails").textContent = p.guardrails;
-
-    const metricsWrap = document.getElementById("modal-metrics");
-    metricsWrap.innerHTML = "";
-    const parts = p.metric.split("·").map((s) => s.trim());
-    parts.forEach((part, i) => {
-      const box = document.createElement("div");
-      box.className = "modal-metric-box";
-      box.innerHTML = `<strong>${escapeHtml(part)}</strong><span>${i === 0 ? "KEY PROOF" : "CAPABILITY"}</span>`;
-      metricsWrap.appendChild(box);
-    });
-
-    const ul = document.getElementById("modal-highlights");
-    ul.innerHTML = "";
-    p.highlights.forEach((item) => {
-      const li = document.createElement("li");
-      li.textContent = item;
-      ul.appendChild(li);
-    });
-
-    const stackEl = document.getElementById("modal-stack");
-    stackEl.innerHTML = "";
-    p.stack.forEach((s) => {
-      const span = document.createElement("span");
-      span.className = "tag";
-      span.textContent = s;
-      stackEl.appendChild(span);
-    });
-
-    const actionsEl = document.getElementById("modal-actions");
-    actionsEl.innerHTML = "";
-    if (p.demoUrl) {
-      const demo = document.createElement("a");
-      demo.className = "btn btn-primary";
-      demo.href = p.demoUrl;
-      demo.target = "_blank";
-      demo.rel = "noopener noreferrer";
-      demo.textContent = "Launch Live Demo ↗";
-      actionsEl.appendChild(demo);
-    }
-    const repo = document.createElement("a");
-    repo.className = "btn btn-secondary";
-    repo.href = p.repoUrl;
-    repo.target = "_blank";
-    repo.rel = "noopener noreferrer";
-    repo.textContent = "View Source on GitHub ↗";
-    actionsEl.appendChild(repo);
-
-    projectModal.showModal();
-  }
-
-  document.querySelectorAll(".filter-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      activeFilter = btn.dataset.filter || "all";
-      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.toggle("active", b === btn));
-      renderProjects(activeFilter);
-    });
-  });
-
-  // ---------------------------------------------------------------------------
-  // Architecture Lab Tabs & Inspector
-  // ---------------------------------------------------------------------------
-  let activeArchKey = "mlops";
-  let activeNodeIndex = 0;
-
-  function renderArch(key, nodeIdx = 0) {
-    const data = ARCHITECTURES[key];
-    if (!data) return;
-    activeArchKey = key;
-    activeNodeIndex = nodeIdx;
-
-    document.getElementById("arch-title").textContent = data.title;
-    document.getElementById("arch-badge").textContent = data.badge;
-    document.getElementById("arch-stage-panel").setAttribute("aria-labelledby", `tab-${key}`);
-
-    const nodesWrap = document.getElementById("arch-nodes");
-    nodesWrap.innerHTML = "";
-    data.nodes.forEach((node, idx) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "arch-node";
-      btn.setAttribute("aria-pressed", String(idx === nodeIdx));
-      btn.innerHTML = `
-        <div class="arch-node-left">
-          <span class="arch-step-num">${escapeHtml(node.stage)}</span>
-          <div>
-            <div class="arch-node-title">${escapeHtml(node.title)}</div>
-            <div class="arch-node-sub">${escapeHtml(node.sub)}</div>
-          </div>
-        </div>
-        <span class="arch-node-arrow" aria-hidden="true">${idx === nodeIdx ? "●" : "→"}</span>
-      `;
-      btn.addEventListener("click", () => renderArch(key, idx));
-      nodesWrap.appendChild(btn);
-    });
-
-    const selected = data.nodes[nodeIdx];
-    document.getElementById("inspector-stage").textContent = `${data.title.toUpperCase()} · ${selected.stage}`;
-    document.getElementById("inspector-title").textContent = selected.title;
-    document.getElementById("inspector-role").textContent = selected.role;
-    document.getElementById("inspector-guardrail").textContent = selected.guardrail;
-
-    const stackEl = document.getElementById("inspector-stack");
-    stackEl.innerHTML = "";
-    selected.stack.forEach((s) => {
-      const tag = document.createElement("span");
-      tag.className = "tag";
-      tag.textContent = s;
-      stackEl.appendChild(tag);
-    });
-
-    const actEl = document.getElementById("inspector-actions");
-    actEl.innerHTML = "";
-    if (data.demoUrl) {
-      const demo = document.createElement("a");
-      demo.className = "btn btn-primary btn-sm";
-      demo.href = data.demoUrl;
-      demo.target = "_blank";
-      demo.rel = "noopener noreferrer";
-      demo.textContent = "Live Demo ↗";
-      actEl.appendChild(demo);
-    }
-    const repo = document.createElement("a");
-    repo.className = "btn btn-secondary btn-sm";
-    repo.href = data.repoUrl;
-    repo.target = "_blank";
-    repo.rel = "noopener noreferrer";
-    repo.textContent = "Open Repository ↗";
-    actEl.appendChild(repo);
-  }
-
-  document.querySelectorAll(".arch-tab").forEach((tab) => {
-    tab.addEventListener("click", () => {
-      document.querySelectorAll(".arch-tab").forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
-      renderArch(tab.dataset.arch, 0);
-    });
-  });
-
-  // ---------------------------------------------------------------------------
-  // Command Palette (⌘K / Ctrl+K)
-  // ---------------------------------------------------------------------------
-  const cmdInput = document.getElementById("cmd-input");
-  const cmdList = document.getElementById("cmd-list");
-  let cmdIndex = 0;
-
-  const COMMANDS = [
-    { group: "Navigate", label: "Impact Telemetry", action: () => jumpTo("#impact") },
-    { group: "Navigate", label: "System Architecture Lab", action: () => jumpTo("#architecture") },
-    { group: "Navigate", label: "Flagship Systems & Live Demos", action: () => jumpTo("#systems") },
-    { group: "Navigate", label: "Enterprise Track Record", action: () => jumpTo("#experience") },
-    { group: "Navigate", label: "Technical Command Matrix", action: () => jumpTo("#stack") },
-    { group: "Navigate", label: "Contact / Hire Asad", action: () => jumpTo("#contact") },
-    { group: "Live Demo", label: "Retail Agentic AI Demo Hub", action: () => openExternal("https://retail-agentic-demo-hub.vercel.app") },
-    { group: "Live Demo", label: "Loan Repayment Scorecard Simulator", action: () => openExternal("https://asadullahqb.github.io/loan-repayment-challenge/") },
-    { group: "Live Demo", label: "Lattice AI Resume Matcher", action: () => openExternal("https://project-315nd.vercel.app") },
-    ...PROJECTS.map((p) => ({
-      group: "Deep Dive",
-      label: `${p.title} — ${p.categoryLabel}`,
-      action: () => openProjectModal(p)
-    })),
-    { group: "Action", label: `Copy Email (${EMAIL})`, action: copyEmail },
-    { group: "Action", label: "Open GitHub Profile", action: () => openExternal(GITHUB_URL) },
-    { group: "Action", label: "Open LinkedIn Profile", action: () => openExternal(LINKEDIN_URL) },
-    { group: "Action", label: "Toggle Light / Dark Theme", action: toggleTheme },
-    { group: "Action", label: "Pause / Resume Background Motion", action: toggleMotion }
   ];
 
-  function jumpTo(selector) {
-    document.querySelector(selector)?.scrollIntoView({ behavior: prefersReduced() ? "auto" : "smooth" });
+  const regimeTabs = document.getElementById("vlm-regime-tabs");
+  const regimeSummary = document.getElementById("vlm-regime-summary");
+  const regimeBars = document.getElementById("vlm-regime-bars");
+  const regimeNote = document.getElementById("vlm-regime-note");
+
+  function renderVlmRegimes(activeIdx = 6) {
+    if (!regimeTabs || !regimeSummary || !regimeBars || !regimeNote) return;
+    regimeTabs.innerHTML = "";
+    VLM_REGIMES.forEach((r, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "regime-btn";
+      btn.textContent = r.label;
+      btn.setAttribute("aria-pressed", String(i === activeIdx));
+      btn.addEventListener("click", () => renderVlmRegimes(i));
+      regimeTabs.appendChild(btn);
+    });
+
+    const cur = VLM_REGIMES[activeIdx];
+    regimeSummary.innerHTML = `
+      <div class="reg-stat"><span>SIZE</span><strong>${escapeHtml(cur.size)}</strong></div>
+      <div class="reg-stat"><span>RATIO</span><strong>${escapeHtml(cur.ratio)}</strong></div>
+      <div class="reg-stat"><span>ECE</span><strong>${escapeHtml(cur.ece)}</strong></div>
+      <div class="reg-stat"><span>RELEASE GATE</span><span class="gate-badge ${cur.gateClass}">${escapeHtml(cur.gate)}</span></div>
+    `;
+
+    const slices = [
+      { key: "overall", label: "Overall", val: cur.overall, ref: VLM_REF.overall },
+      { key: "yesno", label: "Yes / No", val: cur.yesno, ref: VLM_REF.yesno },
+      { key: "counting", label: "Counting", val: cur.counting, ref: VLM_REF.counting },
+      { key: "other", label: "Other", val: cur.other, ref: VLM_REF.other }
+    ];
+
+    regimeBars.innerHTML = "";
+    slices.forEach((s) => {
+      const delta = s.val - s.ref;
+      const isDrop = cur.id !== "fp32" && delta < -3.0;
+      const deltaStr = cur.id === "fp32" ? "ref" : `${delta >= 0 ? "+" : ""}${delta.toFixed(2)} pp`;
+      const deltaCls = cur.id === "fp32" ? "" : delta < -3.0 ? "drop" : delta > 0.01 ? "gain" : "";
+      const row = document.createElement("div");
+      row.innerHTML = `
+        <div class="reg-bar-head">
+          <span class="reg-bar-name">${escapeHtml(s.label)}</span>
+          <span class="reg-bar-nums"><strong>${s.val.toFixed(2)}%</strong><span class="reg-delta ${deltaCls}">${deltaStr}</span></span>
+        </div>
+        <div class="reg-bar-track">
+          <span class="reg-bar-fill ${isDrop ? "reg-bar-drop" : ""}" style="width:${s.val}%"></span>
+          <span class="reg-bar-ref" style="left:${s.ref}%" title="FP32 reference: ${s.ref}%"></span>
+        </div>
+      `;
+      regimeBars.appendChild(row);
+    });
+
+    regimeNote.innerHTML = `
+      <strong>${escapeHtml(cur.label)} — ${escapeHtml(cur.noteTitle)}</strong>
+      <span>${escapeHtml(cur.noteBody)}</span>
+      <div class="note-file">Source: ${escapeHtml(cur.file)}</div>
+    `;
   }
+  renderVlmRegimes(6);
 
-  function openExternal(url) {
-    window.open(url, "_blank", "noopener,noreferrer");
-  }
-
-  function getFilteredCommands() {
-    const q = (cmdInput?.value || "").trim().toLowerCase();
-    if (!q) return COMMANDS;
-    return COMMANDS.filter((c) => c.label.toLowerCase().includes(q) || c.group.toLowerCase().includes(q));
-  }
-
-  function renderCommands() {
-    if (!cmdList) return;
-    const items = getFilteredCommands();
-    if (cmdIndex >= items.length) cmdIndex = 0;
-    cmdList.innerHTML = "";
-
-    if (items.length === 0) {
-      const li = document.createElement("li");
-      li.className = "cmd-item";
-      li.textContent = "No matching commands.";
-      cmdList.appendChild(li);
-      return;
+  // ---------------------------------------------------------------------------
+  // Artifact 02: loan-repayment-challenge Live Logistic PD Scorecard
+  // Exact parameters from asadullahqb/loan-repayment-challenge/docs/model_scorecard.json
+  // ---------------------------------------------------------------------------
+  const SCORECARD = {
+    baseRate: 0.602,
+    intercept: -0.15653199983497676,
+    numeric: {
+      fraud: { label: "Clarity score", mean: 680.8551537613944, std: 120.46073840625185, coef: -0.5508187478947263, def: 689 },
+      sched: { label: "Scheduled pay", mean: 1692.2229935891014, std: 1211.246143060494, coef: 0.4311538284724357, def: 1309 },
+      apr: { label: "APR", mean: 527.6006204966587, std: 118.00091297994274, coef: 0.17887360861868046, def: 590 },
+      amount: { label: "Loan amount", mean: 620.5925573474907, std: 460.4962370705178, coef: -0.1458287527310745, def: 500 }
+    },
+    leadCoefs: {
+      bvMandatory: 0.9439125274464055,
+      lead: 1.214155499876704,
+      organic: 0.20315724478932895,
+      express: -0.7918247458003552,
+      rc_returning: -1.1091606209702602
     }
+  };
 
-    items.forEach((item, idx) => {
-      const li = document.createElement("li");
-      li.className = "cmd-item";
-      li.setAttribute("role", "option");
-      li.setAttribute("aria-selected", String(idx === cmdIndex));
-      li.innerHTML = `<span>${escapeHtml(item.label)}</span><span class="cmd-item-group">${escapeHtml(item.group)}</span>`;
-      li.addEventListener("click", () => {
-        closeTopLayer(cmdPalette).then(() => item.action());
+  const inFraud = document.getElementById("in-fraud");
+  const inSched = document.getElementById("in-sched");
+  const inApr = document.getElementById("in-apr");
+  const inAmount = document.getElementById("in-amount");
+  const inLead = document.getElementById("in-lead");
+  const contribWrap = document.getElementById("pd-contrib");
+
+  function updateScorecard() {
+    if (!inFraud || !inSched || !inApr || !inAmount || !inLead || !contribWrap) return;
+
+    const vals = {
+      fraud: Number(inFraud.value),
+      sched: Number(inSched.value),
+      apr: Number(inApr.value),
+      amount: Number(inAmount.value)
+    };
+    const leadKey = inLead.value;
+    const leadCoef = SCORECARD.leadCoefs[leadKey] ?? 0;
+
+    document.getElementById("val-fraud").textContent = String(vals.fraud);
+    document.getElementById("val-sched").textContent = `$${vals.sched.toLocaleString("en-US")}`;
+    document.getElementById("val-apr").textContent = `${vals.apr}%`;
+    document.getElementById("val-amount").textContent = `$${vals.amount.toLocaleString("en-US")}`;
+    document.getElementById("val-lead-coef").textContent = `${leadCoef >= 0 ? "+" : ""}${leadCoef.toFixed(3)}`;
+
+    const items = Object.keys(SCORECARD.numeric).map((k) => {
+      const m = SCORECARD.numeric[k];
+      const zFeat = (vals[k] - m.mean) / m.std;
+      return { label: m.label, val: zFeat * m.coef };
+    });
+    items.push({ label: `Lead: ${leadKey}`, val: leadCoef });
+
+    const logit = SCORECARD.intercept + items.reduce((acc, it) => acc + it.val, 0);
+    const prob = 1 / (1 + Math.exp(-logit));
+    const deltaPts = (prob - SCORECARD.baseRate) * 100;
+
+    document.getElementById("pd-prob").textContent = `${(prob * 100).toFixed(1)}%`;
+    document.getElementById("pd-logit").textContent = `${logit >= 0 ? "+" : ""}${logit.toFixed(3)}`;
+    document.getElementById("pd-delta").textContent = `${deltaPts >= 0 ? "+" : ""}${deltaPts.toFixed(1)} pp`;
+
+    const maxAbs = Math.max(1.25, ...items.map((i) => Math.abs(i.val)));
+    contribWrap.innerHTML = "";
+    items.forEach((it) => {
+      const pct = (Math.abs(it.val) / maxAbs) * 50;
+      const isPos = it.val >= 0;
+      const row = document.createElement("div");
+      row.className = "contrib-row";
+      row.innerHTML = `
+        <span class="contrib-name">${escapeHtml(it.label)}</span>
+        <div class="contrib-bar-wrap">
+          <span class="contrib-mid"></span>
+          <span class="contrib-fill ${isPos ? "pos" : "neg"}" style="${
+            isPos ? `left:50%;width:${pct}%` : `right:50%;width:${pct}%`
+          }"></span>
+        </div>
+        <span class="contrib-val">${isPos ? "+" : ""}${it.val.toFixed(2)}</span>
+      `;
+      contribWrap.appendChild(row);
+    });
+  }
+
+  [inFraud, inSched, inApr, inAmount, inLead].forEach((el) => {
+    el?.addEventListener("input", updateScorecard);
+  });
+
+  document.getElementById("pd-reset")?.addEventListener("click", () => {
+    if (inFraud) inFraud.value = String(SCORECARD.numeric.fraud.def);
+    if (inSched) inSched.value = String(SCORECARD.numeric.sched.def);
+    if (inApr) inApr.value = String(SCORECARD.numeric.apr.def);
+    if (inAmount) inAmount.value = String(SCORECARD.numeric.amount.def);
+    if (inLead) inLead.value = "bvMandatory";
+    updateScorecard();
+  });
+
+  updateScorecard();
+
+  // ---------------------------------------------------------------------------
+  // Artifact 03: mlops-model-lifecycle Interactive Module Schematic
+  // ---------------------------------------------------------------------------
+  const MLOPS_MODULES = [
+    {
+      step: "01",
+      file: "src/serve.py",
+      role: "FastAPI inference",
+      detail: "Serves the currently promoted model artifact behind GET /health and POST /predict with zero-downtime pointer swaps.",
+      meta: "Endpoints: GET /health · POST /predict"
+    },
+    {
+      step: "02",
+      file: "src/data.py",
+      role: "Batch refresh",
+      detail: "Loads the bundled baseline dataset and runs refresh() to simulate scheduled arriving data batches.",
+      meta: "Input: data/dataset.csv (deterministic)"
+    },
+    {
+      step: "03",
+      file: "src/evaluate.py",
+      role: "Quality metrics",
+      detail: "Computes configured regression metrics (R² primary, RMSE for reporting) on evaluation splits.",
+      meta: "Metrics: R² · RMSE"
+    },
+    {
+      step: "04",
+      file: "src/drift.py",
+      role: "Drift gates",
+      detail: "Checks both model-quality drift (R² threshold) and covariate data drift (Population Stability Index) before deciding to retrain.",
+      meta: "Triggers: R² drop · PSI breach"
+    },
+    {
+      step: "05",
+      file: "src/train.py",
+      role: "Candidate training",
+      detail: "Trains a GradientBoosting candidate on refreshed data and saves an immutable versioned artifact into models/.",
+      meta: "Model: scikit-learn GradientBoosting"
+    },
+    {
+      step: "06",
+      file: "src/registry.py",
+      role: "Atomic promotion",
+      detail: "Tracks versioned artifacts and atomically promotes the candidate only when evaluation outperforms the active model.",
+      meta: "Safety: atomic swap · rollback preserved"
+    }
+  ];
+
+  const mlopsGrid = document.getElementById("mlops-schematic");
+  const mlopsDetail = document.getElementById("mlops-module-detail");
+
+  function renderMlops(activeIdx = 3) {
+    if (!mlopsGrid || !mlopsDetail) return;
+    mlopsGrid.innerHTML = "";
+    MLOPS_MODULES.forEach((m, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "mod-btn";
+      btn.setAttribute("aria-pressed", String(i === activeIdx));
+      btn.innerHTML = `
+        <span class="mod-step">MODULE ${m.step}</span>
+        <span class="mod-file">${escapeHtml(m.file)}</span>
+        <span class="mod-role">${escapeHtml(m.role)}</span>
+      `;
+      btn.addEventListener("click", () => renderMlops(i));
+      mlopsGrid.appendChild(btn);
+    });
+
+    const cur = MLOPS_MODULES[activeIdx];
+    mlopsDetail.innerHTML = `
+      <strong>${escapeHtml(cur.file)} — ${escapeHtml(cur.role)}</strong>
+      <span>${escapeHtml(cur.detail)}</span>
+      <div class="note-file">${escapeHtml(cur.meta)}</div>
+    `;
+  }
+  renderMlops(3);
+
+  // ---------------------------------------------------------------------------
+  // Repository Index (11 additional public repos)
+  // ---------------------------------------------------------------------------
+  const REPO_INDEX = [
+    {
+      name: "Sovereign-AI-Proof-of-Concept",
+      cat: "genai",
+      catLabel: "GenAI & RAG",
+      desc: "PDF ingestion, hybrid ChromaDB vector store, LangChain, dual OpenAI / Azure OpenAI routing.",
+      detail: "Generates structured summaries and Plotly charts on upload with persistent local ChromaDB memory and Docker support.",
+      repo: "https://github.com/asadullahqb/Sovereign-AI-Proof-of-Concept"
+    },
+    {
+      name: "TelcoMLOpsPOC",
+      cat: "mlops",
+      catLabel: "MLOps",
+      desc: "Customer churn pipeline with Azure ML SDK v2, LightGBM, MLflow, and managed online endpoints.",
+      detail: "Defines compute jobs via pipeline_job.py, endpoint YAMLs, GitHub Actions CI/CD, and a Streamlit client.",
+      repo: "https://github.com/asadullahqb/TelcoMLOpsPOC"
+    },
+    {
+      name: "expense-categorizer-mlops",
+      cat: "mlops",
+      catLabel: "MLOps",
+      desc: "OneDrive ingestion, hybrid rule/ML/LLM transaction categorization, Prefect, MLflow, FastAPI.",
+      detail: "Includes Dockerfile, docker-compose, monitoring logs, unit tests, and Azure App Service deployment workflow.",
+      repo: "https://github.com/asadullahqb/expense-categorizer-mlops"
+    },
+    {
+      name: "Lattice",
+      cat: "genai",
+      catLabel: "GenAI & RAG",
+      desc: "Resume and job matcher (React 18, TypeScript, OpenAI, Supabase, Vercel serverless).",
+      detail: "Supports PDF/DOCX/TXT resume uploads, editable generated requirements, match score breakdown, and gap analysis.",
+      repo: "https://github.com/asadullahqb/Lattice",
+      demo: "https://project-315nd.vercel.app"
+    },
+    {
+      name: "SEEK-Case-Study",
+      cat: "ml",
+      catLabel: "Applied ML",
+      desc: "Zero-applicant risk prediction (XGBoost), liquidity forecasting, and semantic resume-job matching.",
+      detail: "Streamlit pre-flight interface combining tabular risk scoring with HuggingFace Inference API simulation.",
+      repo: "https://github.com/asadullahqb/SEEK-Case-Study"
+    },
+    {
+      name: "medical-scribe-assistant",
+      cat: "genai",
+      catLabel: "GenAI & RAG",
+      desc: "Browser speech-to-text paired with Qwen LLM SOAP clinical-note generation (Node.js PWA).",
+      detail: "Lightweight proof of concept transforming live spoken dialogue into structured clinical note drafts.",
+      repo: "https://github.com/asadullahqb/medical-scribe-assistant"
+    },
+    {
+      name: "technical-assessment-submission-aqb",
+      cat: "genai",
+      catLabel: "GenAI & RAG",
+      desc: "Pydantic JSON validator, local ChromaDB RAG, and DeepSeek multilingual summarizer.",
+      detail: "Bundled as an interactive Streamlit app focused on zero-cost local retrieval and strict output validation.",
+      repo: "https://github.com/asadullahqb/technical-assessment-submission-aqb"
+    },
+    {
+      name: "CLIP_Demo",
+      cat: "ml",
+      catLabel: "Applied ML",
+      desc: "Zero-shot image classification web app using openai/clip-vit-base-patch32.",
+      detail: "Built with PyTorch, HuggingFace Transformers, Streamlit UI, and a runnable Google Colab notebook.",
+      repo: "https://github.com/asadullahqb/CLIP_Demo"
+    },
+    {
+      name: "open-science-challenge",
+      cat: "ml",
+      catLabel: "Applied ML",
+      desc: "Urban Heat Islands geospatial ML challenge: feature engineering, XGBoost, GA selection.",
+      detail: "Combines satellite/geospatial feature engineering with genetic-algorithm feature selection in Jupyter notebooks.",
+      repo: "https://github.com/asadullahqb/open-science-challenge"
+    },
+    {
+      name: "project-aries",
+      cat: "ml",
+      catLabel: "Applied ML",
+      desc: "Time-series stock prediction and trading-signal backtesting with LSTM/BiLSTM and XGBoost.",
+      detail: "Compares sequence neural architectures (Keras/TensorFlow) against gradient-boosted tabular baselines.",
+      repo: "https://github.com/asadullahqb/project-aries"
+    },
+    {
+      name: "TwoSumProblem",
+      cat: "ml",
+      catLabel: "Applied ML",
+      desc: "Two Sum implemented in O(n²), O(n), and O(√n) using quantum Grover search.",
+      detail: "Side-by-side Python complexity comparison bridging classical hash-map lookup and Grover amplitude amplification.",
+      repo: "https://github.com/asadullahqb/TwoSumProblem"
+    }
+  ];
+
+  const repoIndexEl = document.getElementById("repo-index");
+
+  function renderRepoIndex(filter = "all") {
+    if (!repoIndexEl) return;
+    const rows = filter === "all" ? REPO_INDEX : REPO_INDEX.filter((r) => r.cat === filter);
+    repoIndexEl.innerHTML = "";
+    rows.forEach((r) => {
+      const det = document.createElement("details");
+      det.className = "index-row";
+      det.innerHTML = `
+        <summary>
+          <span class="idx-name">${escapeHtml(r.name)}</span>
+          <span class="idx-cat">${escapeHtml(r.catLabel)}</span>
+          <span class="idx-desc">${escapeHtml(r.desc)}</span>
+          <span class="idx-toggle">Details +</span>
+        </summary>
+        <div class="index-detail">
+          <span>${escapeHtml(r.detail)}</span>
+          <div class="idx-links">
+            ${r.demo ? `<a href="${escapeHtml(r.demo)}" target="_blank" rel="noopener noreferrer">Live app &#8599;</a>` : ""}
+            <a href="${escapeHtml(r.repo)}" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+          </div>
+        </div>
+      `;
+      det.addEventListener("toggle", () => {
+        const label = det.querySelector(".idx-toggle");
+        if (label) label.textContent = det.open ? "Close −" : "Details +";
       });
-      cmdList.appendChild(li);
+      repoIndexEl.appendChild(det);
     });
   }
+  renderRepoIndex("all");
 
-  function openCmdPalette() {
-    if (!cmdPalette) return;
-    if (cmdInput) cmdInput.value = "";
-    cmdIndex = 0;
-    renderCommands();
-    cmdPalette.showModal();
-  }
-
-  document.getElementById("open-cmd-btn")?.addEventListener("click", openCmdPalette);
-  document.getElementById("hero-cmd-btn")?.addEventListener("click", openCmdPalette);
-
-  cmdInput?.addEventListener("input", () => {
-    cmdIndex = 0;
-    renderCommands();
-  });
-
-  cmdInput?.addEventListener("keydown", (e) => {
-    const items = getFilteredCommands();
-    if (e.key === "ArrowDown") {
-      e.preventDefault();
-      cmdIndex = (cmdIndex + 1) % Math.max(1, items.length);
-      renderCommands();
-    } else if (e.key === "ArrowUp") {
-      e.preventDefault();
-      cmdIndex = (cmdIndex - 1 + Math.max(1, items.length)) % Math.max(1, items.length);
-      renderCommands();
-    } else if (e.key === "Enter" && items[cmdIndex]) {
-      e.preventDefault();
-      const selected = items[cmdIndex];
-      closeTopLayer(cmdPalette).then(() => selected.action());
-    }
-  });
-
-  document.addEventListener("keydown", (e) => {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-      e.preventDefault();
-      if (cmdPalette?.open) closeTopLayer(cmdPalette);
-      else openCmdPalette();
-    }
-  });
-
-  // ---------------------------------------------------------------------------
-  // Spotlight Mouse Tracking
-  // ---------------------------------------------------------------------------
-  function bindSpotlightCards() {
-    if (prefersReduced()) return;
-    document.querySelectorAll(".spotlight").forEach((card) => {
-      if (card.dataset.spotBound) return;
-      card.dataset.spotBound = "1";
-      card.addEventListener("pointermove", (e) => {
-        const r = card.getBoundingClientRect();
-        card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-        card.style.setProperty("--my", `${e.clientY - r.top}px`);
-      });
+  document.querySelectorAll(".filter-tab").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".filter-tab").forEach((b) => b.classList.toggle("active", b === btn));
+      renderRepoIndex(btn.dataset.filter || "all");
     });
-  }
-
-  // ---------------------------------------------------------------------------
-  // Motion Controls & Hero Neural Canvas (with content-visibility gating)
-  // ---------------------------------------------------------------------------
-  const reducedMotionMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const motionToggle = document.getElementById("motion-toggle");
-  const motionToggleText = document.getElementById("motion-toggle-text");
-  const statusDot = document.querySelector(".status-dot");
-  const canvasWrap = document.getElementById("hero-canvas-wrap");
-  const canvas = document.getElementById("neural-canvas");
-  const ctx = canvas?.getContext("2d");
-
-  let userPaused = false;
-  let canvasSkipped = false;
-  let rafId = null;
-  let particles = [];
-  let pointer = { x: -9999, y: -9999 };
-
-  function prefersReduced() {
-    return reducedMotionMQ.matches;
-  }
-
-  function shouldAnimate() {
-    return !userPaused && !prefersReduced() && !canvasSkipped && !document.hidden;
-  }
-
-  function syncMotionButton() {
-    const paused = userPaused || prefersReduced();
-    if (motionToggle) {
-      motionToggle.setAttribute("data-paused", String(paused));
-      motionToggle.setAttribute(
-        "aria-label",
-        paused ? "Resume background animation" : "Pause background animation"
-      );
-    }
-    if (motionToggleText) {
-      motionToggleText.textContent = paused ? "Resume motion" : "Pause motion";
-    }
-    statusDot?.classList.toggle("paused", paused);
-  }
-
-  function toggleMotion() {
-    userPaused = !userPaused;
-    syncMotionButton();
-    drawCanvasStaticOrResume();
-  }
-
-  motionToggle?.addEventListener("click", toggleMotion);
-  reducedMotionMQ.addEventListener("change", () => {
-    syncMotionButton();
-    drawCanvasStaticOrResume();
   });
-
-  function initCanvasSize() {
-    if (!canvas || !canvasWrap) return;
-    const rect = canvasWrap.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.max(1, Math.floor(rect.width * dpr));
-    canvas.height = Math.max(1, Math.floor(rect.height * dpr));
-    if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    const count = Math.min(58, Math.max(24, Math.floor((rect.width * rect.height) / 18000)));
-    particles = Array.from({ length: count }, (_, i) => ({
-      x: Math.random() * rect.width,
-      y: Math.random() * rect.height,
-      vx: (Math.random() - 0.5) * 0.42,
-      vy: (Math.random() - 0.5) * 0.42,
-      r: 1.5 + Math.random() * 1.8,
-      hue: i % 3 === 0 ? "amber" : i % 3 === 1 ? "cyan" : "emerald"
-    }));
-  }
-
-  function drawFrame(advance) {
-    if (!canvas || !ctx || !canvasWrap) return;
-    const rect = canvasWrap.getBoundingClientRect();
-    const w = rect.width;
-    const h = rect.height;
-    const isLight = document.documentElement.getAttribute("data-theme") === "light";
-
-    ctx.clearRect(0, 0, w, h);
-
-    const colors = isLight
-      ? { amber: "rgba(180,83,9,0.5)", cyan: "rgba(14,116,144,0.45)", emerald: "rgba(4,120,87,0.42)", line: "rgba(15,23,42," }
-      : { amber: "rgba(252,211,77,0.65)", cyan: "rgba(103,232,249,0.6)", emerald: "rgba(110,231,183,0.55)", line: "rgba(148,163,184," };
-
-    for (let i = 0; i < particles.length; i++) {
-      const p = particles[i];
-      if (advance) {
-        p.x += p.vx;
-        p.y += p.vy;
-        if (p.x < 0 || p.x > w) p.vx *= -1;
-        if (p.y < 0 || p.y > h) p.vy *= -1;
-
-        const dx = pointer.x - p.x;
-        const dy = pointer.y - p.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist > 0 && dist < 130) {
-          p.x -= (dx / dist) * 0.25;
-          p.y -= (dy / dist) * 0.25;
-        }
-      }
-
-      for (let j = i + 1; j < particles.length; j++) {
-        const q = particles[j];
-        const d = Math.hypot(p.x - q.x, p.y - q.y);
-        if (d < 135) {
-          ctx.beginPath();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(q.x, q.y);
-          ctx.strokeStyle = `${colors.line}${(1 - d / 135) * 0.16})`;
-          ctx.lineWidth = 1;
-          ctx.stroke();
-        }
-      }
-
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = colors[p.hue];
-      ctx.fill();
-    }
-  }
-
-  function stopLoop() {
-    if (rafId !== null) {
-      cancelAnimationFrame(rafId);
-      rafId = null;
-    }
-  }
-
-  function tick() {
-    if (!shouldAnimate()) {
-      stopLoop();
-      return;
-    }
-    drawFrame(true);
-    rafId = requestAnimationFrame(tick);
-  }
-
-  function drawCanvasStaticOrResume() {
-    stopLoop();
-    if (shouldAnimate()) {
-      tick();
-    } else {
-      drawFrame(false);
-    }
-  }
-
-  if (canvasWrap) {
-    canvasWrap.addEventListener("pointermove", (e) => {
-      const r = canvasWrap.getBoundingClientRect();
-      pointer.x = e.clientX - r.left;
-      pointer.y = e.clientY - r.top;
-    });
-    canvasWrap.addEventListener("pointerleave", () => {
-      pointer.x = -9999;
-      pointer.y = -9999;
-    });
-
-    // Efficient Background Processing: contentvisibilityautostatechange + IO fallback
-    if ("contentVisibility" in document.documentElement.style) {
-      canvasWrap.addEventListener("contentvisibilityautostatechange", (event) => {
-        canvasSkipped = Boolean(event.skipped);
-        drawCanvasStaticOrResume();
-      });
-    } else if ("IntersectionObserver" in window) {
-      const io = new IntersectionObserver(
-        (entries) => {
-          canvasSkipped = !entries[0]?.isIntersecting;
-          drawCanvasStaticOrResume();
-        },
-        { rootMargin: "120px" }
-      );
-      io.observe(canvasWrap);
-    }
-  }
-
-  document.addEventListener("visibilitychange", drawCanvasStaticOrResume);
-  window.addEventListener("resize", () => {
-    initCanvasSize();
-    drawCanvasStaticOrResume();
-  });
-
-  // ---------------------------------------------------------------------------
-  // Scroll Reveal Fallback (only when native view-timeline isn't supported)
-  // ---------------------------------------------------------------------------
-  const supportsViewTimeline = CSS.supports("(animation-timeline: view()) and (animation-range: entry)");
-  let revealIO = null;
-
-  function observeRevealFallback() {
-    if (supportsViewTimeline || prefersReduced() || !("IntersectionObserver" in window)) return;
-    if (!revealIO) {
-      revealIO = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.remove("io-hidden");
-              entry.target.classList.add("io-visible");
-              revealIO.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.1 }
-      );
-    }
-
-    document.querySelectorAll(".reveal-card:not(.io-visible)").forEach((el) => {
-      el.classList.add("io-hidden");
-      revealIO.observe(el);
-    });
-  }
-
-  // ---------------------------------------------------------------------------
-  // Impact Counter Roll-Up (instant under reduced motion)
-  // ---------------------------------------------------------------------------
-  function initCounters() {
-    const els = document.querySelectorAll("[data-count-target]");
-    if (prefersReduced() || !("IntersectionObserver" in window)) return;
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const el = entry.target;
-          io.unobserve(el);
-          const target = Number(el.dataset.countTarget);
-          const prefix = el.dataset.countPrefix || "";
-          const suffix = el.dataset.countSuffix || "";
-          const useComma = el.dataset.countFormat === "comma";
-          const start = performance.now();
-          const duration = 900;
-
-          function step(now) {
-            const t = Math.min(1, (now - start) / duration);
-            const eased = 1 - Math.pow(1 - t, 3);
-            const val = Math.round(target * eased);
-            const formatted = useComma ? val.toLocaleString("en-US") : String(val);
-            el.textContent = `${prefix}${formatted}${suffix}`;
-            if (t < 1) requestAnimationFrame(step);
-          }
-          requestAnimationFrame(step);
-        });
-      },
-      { threshold: 0.4 }
-    );
-
-    els.forEach((el) => io.observe(el));
-  }
 
   function escapeHtml(str) {
     return String(str)
@@ -1111,16 +517,4 @@
       .replaceAll('"', "&quot;")
       .replaceAll("'", "&#39;");
   }
-
-  // ---------------------------------------------------------------------------
-  // Initialize
-  // ---------------------------------------------------------------------------
-  syncMotionButton();
-  initCanvasSize();
-  drawCanvasStaticOrResume();
-  renderArch("mlops", 0);
-  renderProjects("all");
-  bindSpotlightCards();
-  observeRevealFallback();
-  initCounters();
 })();
